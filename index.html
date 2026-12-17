@@ -47,27 +47,27 @@
     a:hover { text-decoration-thickness: 0.12em; }
     :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 
-    p { font-size: clamp(19px, 1.6vw, 23px); line-height: 1.42; max-width: 27em; text-wrap: pretty; }
+    p { font-size: clamp(18px, 1.52vw, 22px); line-height: 1.42; max-width: 27em; text-wrap: pretty; }
     .link, h1 a, p a { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.14em; }
-    .link { align-self: flex-start; padding-block: 10px; font-size: 19px; font-weight: 700; }
+    .link { align-self: flex-start; padding-block: 10px; font-size: 18px; font-weight: 700; }
 
     .links { display: flex; flex-wrap: wrap; gap: 0 32px; }
 
     /* ---- header ---- */
     .top { position: relative; min-height: clamp(540px, 60vw, 1060px); background: #E6E6E6; color: #111111; overflow: hidden; }
-    .bar { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 28px var(--side) 0; font-size: 18px; font-weight: 600; }
+    .bar { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 28px var(--side) 0; font-size: 17px; font-weight: 600; }
     .bar nav { display: flex; gap: 28px; }
     .bar span, .bar a { padding-block: 11px; }
     .bar a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
     .say { position: relative; z-index: 1; padding: clamp(20px, 7.4vw, 136px) var(--side) 0 52%; }
-    h1 { font-size: clamp(40px, 4.5vw, 90px); font-weight: 700; line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
+    h1 { font-size: clamp(38px, 4.28vw, 86px); font-weight: 700; line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
     .sky { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 55.5%; }
 
     /* ---- app bands ---- */
     .band { display: flex; flex-wrap: wrap; padding-inline: var(--side); overflow: hidden; }
     .words { display: flex; flex-direction: column; justify-content: center; gap: 24px; min-width: 0; }
     .icon { width: 104px; height: 104px; }
-    h2 { font-size: clamp(64px, 9.2vw, 132px); font-weight: 800; font-stretch: 75%; line-height: 0.86; letter-spacing: -0.035em; }
+    h2 { font-size: clamp(61px, 8.74vw, 125px); font-weight: 800; font-stretch: 75%; line-height: 0.86; letter-spacing: -0.035em; }
 
     .orbit { background: #F2EFE8; color: #161616; column-gap: var(--gap); }
     .orbit .words { flex: 1 1 400px; padding-block: var(--band); }
@@ -84,7 +84,7 @@
 
     .pair { display: flex; flex-wrap: wrap; }
     .half { flex: 1 1 400px; justify-content: flex-start; gap: 22px; padding: clamp(44px, 4.6vw, 68px) var(--side); }
-    .half h2 { font-size: clamp(52px, 5.6vw, 80px); line-height: 0.9; letter-spacing: -0.03em; }
+    .half h2 { font-size: clamp(49px, 5.32vw, 76px); line-height: 0.9; letter-spacing: -0.03em; }
     .eras { background: #BFE99F; color: #14300A; }
     .schoolcase { background: #FFFFFF; color: #161616; }
 
@@ -100,9 +100,9 @@
 
     /* ---- footer ---- */
     .end { background: #E6E6E6; color: #111111; padding: clamp(56px, 6vw, 92px) var(--side); display: flex; flex-direction: column; gap: 12px; }
-    .end .hello { font-size: clamp(40px, 4.5vw, 90px); font-weight: 700; line-height: 1.04; letter-spacing: -0.03em; }
+    .end .hello { font-size: clamp(38px, 4.28vw, 86px); font-weight: 700; line-height: 1.04; letter-spacing: -0.03em; }
     .end .ways { display: flex; flex-wrap: wrap; gap: 0 clamp(28px, 3vw, 44px); }
-    .end .link { font-size: clamp(24px, 2.3vw, 33px); }
+    .end .link { font-size: clamp(23px, 2.19vw, 31px); }
 
     /* ---- tablets and phones: words on top, the sky fades in behind them ---- */
     @media (max-width: 900px) {

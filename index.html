@@ -3,377 +3,231 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- COPY: browser tab, search results and link previews -->
   <title>Dan Storch</title>
-  <meta name="description" content="Dan Storch is a licensing consultant and the product and marketing side of small software companies. Currently working on Pentatonic.Co and Schoolcase in Boulder, Colorado.">
-  <meta name="theme-color" content="#E8ECE3">
+  <meta name="description" content="Dan Storch designs and builds apps and experiences at 56North, his studio in Boulder, Colorado.">
+  <meta property="og:title" content="Dan Storch">
+  <meta property="og:description" content="I design and build apps and experiences at 56North, my studio in Boulder, Colorado.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://danstorch.com/">
+  <meta property="og:image" content="https://danstorch.com/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Dan Storch outdoors under a cloudy sky, with the words: This is Dan.">
+  <meta property="og:site_name" content="Dan Storch">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://danstorch.com/">
+  <meta name="theme-color" content="#E6E6E6">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+
   <style>
-    /* ------------------------------------------------------------
-       Tokens
-       ------------------------------------------------------------ */
     :root {
-      --ground: #E8ECE3;
-      --ground-deep: #DCE2D6;
-      --ink: #1B201C;
-      --ink-soft: #4A524C;
-      --pine: #2C5847;
-      --pine-bright: #3C7A61;
-
-      /* Sans exploration B: Schibsted Grotesk, one editorial grotesk for all copy.
-         Heavy, tightly set display; true italics for the signoff. */
-      --font-display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
-      --font-body: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
-
-      /* Fluid type scale */
-      --t-sm: clamp(0.875rem, 0.83rem + 0.2vw, 1rem);
-      --t-base: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
-      --t-lead: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
-      --t-display: clamp(2.75rem, 1.4rem + 6.5vw, 7.5rem);
-
-      /* Fluid spacing scale */
-      --s-1: 0.5rem;
-      --s0: 1rem;
-      --s1: 1.5rem;
-      --s2: 2.5rem;
-      --s3: clamp(2.5rem, 2rem + 2.5vw, 4rem);
-      --s4: clamp(4rem, 3rem + 5vw, 8rem);
-      --gutter: clamp(1.25rem, 1rem + 2.5vw, 4rem);
-
-      --ease: cubic-bezier(0.16, 1, 0.3, 1);
-      --dur: 0.4s;
-      --measure: 34rem;
+      --side: clamp(20px, 5vw, 72px);     /* page margin, left and right */
+      --band: clamp(48px, 6vw, 88px);     /* space above and below each band */
+      --gap: clamp(32px, 5vw, 80px);
     }
 
-    /* ------------------------------------------------------------
-       Base
-       ------------------------------------------------------------ */
+    /* ---- base ---- */
     *, *::before, *::after { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--ground);
-      color: var(--ink);
-      font-family: var(--font-body);
-      font-size: var(--t-base);
-      line-height: 1.62;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-    }
-    img { display: block; max-width: 100%; height: auto; }
-    p { margin: 0 0 var(--s1); max-width: var(--measure); }
-    p:last-child { margin-bottom: 0; }
-    ::selection { background: var(--pine); color: var(--ground); }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: #E6E6E6; font-family: Archivo, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    img { display: block; }
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration-thickness: 0.12em; }
+    :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 
-    :focus-visible {
-      outline: 2px solid var(--pine-bright);
-      outline-offset: 4px;
-      border-radius: 2px;
-    }
+    p { font-size: clamp(19px, 1.6vw, 23px); line-height: 1.42; max-width: 27em; text-wrap: pretty; }
+    .link, h1 a, p a { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.14em; }
+    .link { align-self: flex-start; padding-block: 10px; font-size: 19px; font-weight: 700; }
 
-    /* Links */
-    a {
-      color: inherit;
-      text-decoration: none;
-      background-image: linear-gradient(currentColor, currentColor);
-      background-repeat: no-repeat;
-      background-size: 100% 1px;
-      background-position: 0 100%;
-      transition: background-size var(--dur) var(--ease), color var(--dur) var(--ease);
-    }
-    a:hover, a:focus-visible { background-size: 100% 2px; color: var(--pine); }
-    a:active { color: var(--pine-bright); }
+    .links { display: flex; flex-wrap: wrap; gap: 0 32px; }
 
-    /* ------------------------------------------------------------
-       Header
-       ------------------------------------------------------------ */
-    .site-header {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      padding: var(--s1) var(--gutter);
-      font-size: var(--t-sm);
-      font-weight: 500;
-    }
-    .site-header nav { display: flex; gap: var(--s0); }
-    .site-header nav a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 48px;
-      padding: 0 var(--s-1);
-      background: none;
-      position: relative;
-    }
-    .site-header nav a::after {
-      content: "";
-      position: absolute;
-      left: var(--s-1); right: var(--s-1); bottom: 10px;
-      height: 1px;
-      background: currentColor;
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform var(--dur) var(--ease);
-    }
-    .site-header nav a:hover::after,
-    .site-header nav a:focus-visible::after { transform: scaleX(1); }
+    /* ---- header ---- */
+    .top { position: relative; min-height: clamp(540px, 60vw, 1060px); background: #E6E6E6; color: #111111; overflow: hidden; }
+    .bar { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 28px var(--side) 0; font-size: 18px; font-weight: 600; }
+    .bar nav { display: flex; gap: 28px; }
+    .bar span, .bar a { padding-block: 11px; }
+    .bar a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+    .say { position: relative; z-index: 1; padding: clamp(20px, 7.4vw, 136px) var(--side) 0 52vw; }
+    h1 { font-size: clamp(40px, 4.6vw, 92px); font-weight: 700; line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
+    .sky { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 55.5%; }
 
-    /* ------------------------------------------------------------
-       Layout
-       ------------------------------------------------------------ */
-    main { padding: 0 var(--gutter) var(--s4); }
+    /* ---- app bands ---- */
+    .band { display: flex; flex-wrap: wrap; padding-inline: var(--side); overflow: hidden; }
+    .words { display: flex; flex-direction: column; justify-content: center; gap: 24px; min-width: 0; }
+    .icon { width: 104px; height: 104px; }
+    h2 { font-size: clamp(64px, 9.2vw, 132px); font-weight: 800; font-stretch: 75%; line-height: 0.86; letter-spacing: -0.035em; }
 
-    .intro {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      column-gap: var(--s1);
-      row-gap: var(--s2);
-      align-items: start;
-    }
+    .orbit { background: #F2EFE8; color: #161616; column-gap: var(--gap); }
+    .orbit .words { flex: 1 1 400px; padding-block: var(--band); }
+    .orbit .phones { flex: 1 1 320px; min-width: 0; height: clamp(440px, 44vw, 600px); padding-top: clamp(0px, 4vw, 64px); display: flex; justify-content: center; align-items: flex-start; gap: clamp(14px, 2vw, 28px); }
+    .orbit .phones img { width: 47%; max-width: 290px; height: auto; border-radius: 34px; box-shadow: 0 0 0 7px #161616; }
+    .orbit .phones img + img { margin-top: 72px; }
 
-    .portrait {
-      grid-column: 1 / 6;
-      position: sticky;
-      top: var(--s1);
-      margin: 0;
-    }
-    .portrait-frame {
-      position: relative;
-      aspect-ratio: 3 / 4;
-      overflow: hidden;
-      border-radius: 6px;
-      background: var(--ground-deep);
-      clip-path: inset(0 0 100% 0);
-      transition: clip-path 1.4s var(--ease);
-    }
-    .portrait-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 30%;
-      transform: scale(1.08);
-      transition: transform 1.8s var(--ease);
-    }
-    .is-ready .portrait-frame { clip-path: inset(0 0 0 0); }
-    .is-ready .portrait-frame img { transform: scale(1); }
-    .portrait figcaption {
-      margin-top: var(--s0);
-      font-size: var(--t-sm);
-      color: var(--ink-soft);
-    }
+    .bulls { background: #FAC23A; color: #1C1022; padding-top: var(--band); gap: 24px clamp(40px, 10vw, 144px); align-items: flex-end; }
+    .bulls .words { flex: 1 1 400px; }
+    .bulls .words + .words { gap: 16px; }
+    .bulls .phones { flex: 1 0 100%; min-width: 0; height: clamp(380px, 41vw, 580px); margin-top: clamp(12px, 2.8vw, 40px); display: flex; justify-content: center; align-items: flex-start; gap: clamp(16px, 4vw, 56px); }
+    .bulls .phones img { flex: none; width: clamp(216px, 24vw, 330px); height: auto; margin-top: clamp(36px, 5vw, 72px); }
+    .bulls .phones img:nth-child(2) { margin-top: 0; }
 
-    .story {
-      grid-column: 7 / 13;
-      padding-top: var(--s3);
-    }
+    .pair { display: flex; flex-wrap: wrap; }
+    .half { flex: 1 1 400px; justify-content: flex-start; gap: 22px; padding: clamp(44px, 4.6vw, 68px) var(--side); }
+    .half h2 { font-size: clamp(52px, 5.6vw, 80px); line-height: 0.9; letter-spacing: -0.03em; }
+    .eras { background: #BFE99F; color: #14300A; }
+    .schoolcase { background: #FFFFFF; color: #161616; }
 
-    h1 {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: var(--t-display);
-      line-height: 0.96;
-      letter-spacing: -0.05em;
-      margin: 0 0 var(--s2) -0.04em;
-      max-width: none;
-      opacity: 0;
-      transform: translateY(0.4em);
-      transition: opacity 1s var(--ease) 0.35s, transform 1.2s var(--ease) 0.35s;
-    }
-    .is-ready h1 { opacity: 1; transform: none; }
+    .fin { background: #05100F; color: #A6F5DC; padding-right: 0; }
+    .fin .words { flex: 1 1 400px; padding-block: var(--band); padding-right: clamp(20px, 2vw, 32px); }
+    .fin .poster { flex: 1 1 340px; min-width: 0; height: clamp(400px, 48vw, 680px); object-fit: cover; object-position: 50% 78%; -webkit-mask-image: linear-gradient(to right, transparent, #000 28%); mask-image: linear-gradient(to right, transparent, #000 28%); }
 
-    .lead {
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: var(--t-lead);
-      line-height: 1.34;
-      letter-spacing: -0.02em;
-      margin-bottom: var(--s3);
-      opacity: 0;
-      transition: opacity 1s var(--ease) 0.6s;
-    }
-    .is-ready .lead { opacity: 1; }
-    .lead a { color: var(--pine); }
+    .portal { background: #B91D18; color: #FFFFFF; padding-block: var(--band); padding-right: 0; gap: 48px clamp(32px, 4vw, 64px); align-items: center; }
+    .portal .words { flex: 2 1 360px; padding-right: 20px; }
+    .portal .screens { position: relative; flex: 5 1 340px; min-width: 0; padding-bottom: clamp(48px, 5vw, 72px); }
+    .portal .desktop { width: 93%; height: auto; padding: clamp(6px, 0.9vw, 12px); background: #FFFFFF; border: 1px solid #000000; }
+    .portal .phone { position: absolute; right: clamp(20px, 2vw, 28px); bottom: 0; width: 28%; max-width: 230px; height: auto; border-radius: clamp(14px, 2vw, 26px); box-shadow: 0 0 0 clamp(4px, 0.5vw, 7px) #161616; }
 
-    .bio {
-      opacity: 0;
-      transition: opacity 1s var(--ease) 0.8s;
-    }
-    .is-ready .bio { opacity: 1; }
-    .bio p + p { margin-top: 0; }
+    /* ---- footer ---- */
+    .end { background: #E6E6E6; color: #111111; padding: clamp(56px, 6vw, 92px) var(--side); display: flex; flex-direction: column; gap: 12px; }
+    .end .hello { font-size: clamp(40px, 5.4vw, 78px); font-weight: 700; line-height: 1.04; letter-spacing: -0.03em; }
+    .end .ways { display: flex; flex-wrap: wrap; gap: 0 clamp(28px, 3vw, 44px); }
+    .end .link { font-size: clamp(24px, 2.3vw, 33px); }
 
-    .signoff {
-      margin-top: var(--s3);
-      font-family: var(--font-display);
-      font-style: italic;
-      font-weight: 500;
-      font-size: var(--t-lead);
-      line-height: 1.0;
-      letter-spacing: -0.01em;
-      color: var(--ink-soft);
-    }
-
-    /* ------------------------------------------------------------
-       Contact
-       ------------------------------------------------------------ */
-    .contact {
-      grid-column: 7 / 13;
-      margin-top: var(--s3);
-      padding-top: var(--s2);
-      border-top: 1px solid var(--ground-deep);
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--s-1) var(--s1);
-      font-size: var(--t-sm);
-      font-weight: 500;
-    }
-    .contact a, .contact button {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5em;
-      min-height: 48px;
-      padding: 0 1.1rem;
-      border: none;
-      border-radius: 999px;
-      background: transparent;
-      color: var(--ink);
-      font: inherit;
-      cursor: pointer;
-      transition: background var(--dur) var(--ease), color var(--dur) var(--ease),
-                  border-color var(--dur) var(--ease), transform var(--dur) var(--ease);
-    }
-    .contact a:hover, .contact a:focus-visible,
-    .contact button:hover, .contact button:focus-visible {
-      background: var(--ink);
-      color: var(--ground);
-    }
-    .contact a:active, .contact button:active { transform: scale(0.97); }
-    .contact button[data-copied="true"] {
-      background: var(--pine);
-      border-color: var(--pine);
-      color: var(--ground);
-    }
-
-    /* ------------------------------------------------------------
-       Responsive
-       ------------------------------------------------------------ */
+    /* ---- tablets and phones: words on top, the sky fades in behind them ---- */
     @media (max-width: 900px) {
-      .portrait { grid-column: 1 / 8; position: static; }
-      .story, .contact { grid-column: 1 / 13; }
-      .story { padding-top: 0; }
-      .intro { row-gap: var(--s3); }
-    }
-    @media (max-width: 600px) {
-      .portrait { grid-column: 1 / 13; }
-      .site-header nav { gap: 0; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .portrait-frame, .portrait-frame img, h1, .lead, .bio {
-        transition: none;
-        clip-path: none;
-        opacity: 1;
-        transform: none;
-      }
+      .top { min-height: 0; }
+      .say { padding: 28px var(--side) 0; }
+      .sky { position: static; height: auto; margin-top: -26%; -webkit-mask-image: linear-gradient(transparent, #000 30%); mask-image: linear-gradient(transparent, #000 30%); }
     }
   </style>
 </head>
 <body>
 
-  <header class="site-header">
-    <nav aria-label="Contact">
-      <a href="mailto:dan@danstorch.com">Email</a>
-      <a href="https://www.linkedin.com/in/danstorch" rel="me noopener" target="_blank">LinkedIn</a>
-    </nav>
-  </header>
+  <!-- ==================== HEADER ==================== -->
+  <div class="top">
+    <header class="bar">
+      <span>Dan Storch</span>
+      <nav aria-label="Links">
+        <a href="mailto:hi@danstorch.com">Email</a>
+        <a href="https://56northstudio.com">56North Studio</a>
+      </nav>
+    </header>
 
-  <main id="top">
-    <section class="intro" aria-labelledby="hello">
+    <div class="say">
+      <!-- COPY: headline -->
+      <h1>Hi, I’m Dan. I design and build apps and experiences at <a href="https://56northstudio.com">56North</a>, my studio in Boulder, Colorado.</h1>
+    </div>
 
-      <figure class="portrait">
-        <div class="portrait-frame">
-          <img src="img/dan-portrait.jpg" alt="Dan Storch, looking down, wearing round tortoiseshell glasses and a grey t-shirt" width="1600" height="2133" fetchpriority="high" decoding="async">
+    <img class="sky" src="img/dan-sky.jpg" width="2316" height="3088" fetchpriority="high" alt="Dan Storch outdoors above a wide valley, with mountains and a cloudy sky behind him">
+  </div>
+
+  <main>
+
+    <!-- ==================== ORBIT ==================== -->
+    <section class="band orbit">
+      <div class="words">
+        <img class="icon" src="img/icon-orbit.webp" width="256" height="256" alt="">
+        <!-- COPY: Orbit -->
+        <h2>Orbit</h2>
+        <p>A private social app for close friends and family. Your timeline is always shown in order, with no algorithm deciding what you see.</p>
+        <div class="links">
+          <a class="link" href="https://56northstudio.com/orbit/">See Orbit</a>
+          <a class="link" href="mailto:orbit@56northstudio.com?subject=Orbit%20TestFlight%20beta%20request">Join the TestFlight beta</a>
         </div>
-        <figcaption>Boulder, Colorado</figcaption>
-      </figure>
-
-      <article class="story">
-        <h1 id="hello">Hi, I'm Dan.</h1>
-
-        <p class="lead">I'm a licensing executive at my agency <a href="https://pentatonic.co" rel="noopener" target="_blank">Pentatonic.Co</a> where we support both manufacturers and IP holders in the licensing process. Since I always love a full plate, I'm also the product and marketing side of small software companies: the idea, the concept, the campaign, and whatever else needs doing. Right now that's <a href="https://schoolcase.app" rel="noopener" target="_blank">Schoolcase</a>, which takes the flood of school and activity emails parents get every day and turns it into something you can actually act on.</p>
-
-        <div class="bio">
-          <p>I was born in Scotland and lived there until I was nine, when my family emigrated to Massachusetts in the mid-80s. I studied at UMass Amherst, moved to Colorado in 2003, and have called it home ever since, with detours to work in New Zealand and San Francisco along the way. The foothills above Boulder are where I landed for good.</p>
-
-          <p>I've been building companies for about 25 years. I co-founded Good Apples, a brand and design agency that picked up a few awards before it was acqui-hired in 2018. Before that I co-founded Hilite, an early Web 2.0 content curation site. Pentatonic.Co is home base for my consultancy and ventures. In between, I spent several years at a mobile accessories manufacturer where I took over a licensing program that was in rough shape, got it back on track, and grew it into a multimillion-dollar business. The thread through all of it is product strategy: figuring out what something should be and who it's for.</p>
-
-          <p>I'm a single dad to two kids. One just started college, the other is in 8th grade and at 13 is already my height. Most of what I know about school communication chaos I learned firsthand.</p>
-
-          <p>These days you'll find me working for Pentatonic.Co (and on Schoolcase) out of <a href="https://roost.co">Roost</a>, my favorite coworking space in Boulder.</p>
-
-          <p class="signoff">Cheers,<br>Dan</p>
-        </div>
-      </article>
-
-      <footer class="contact" aria-label="Get in touch">
-        <a href="mailto:dan@danstorch.com">dan@danstorch.com</a>
-        <button type="button" id="copy-email" class="icon-button" aria-label="Copy email address">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
-        </button>
-        <span id="copy-status" aria-live="polite" class="visually-hidden"></span>
-        <a href="https://www.linkedin.com/in/danstorch" rel="me noopener" target="_blank">LinkedIn</a>
-      </footer>
-
+      </div>
+      <div class="phones">
+        <img src="img/orbit-profile.webp" width="640" height="1391" loading="lazy" alt="Orbit profile page with listening, reading and watching lists">
+        <img src="img/orbit-new-post.webp" width="640" height="1391" loading="lazy" alt="Orbit new post screen with a sunrise photo and a song">
+      </div>
     </section>
+
+    <!-- ==================== BOULDER BULLS ==================== -->
+    <section class="band bulls">
+      <div class="words">
+        <img class="icon" src="img/icon-bulls.webp" width="256" height="256" loading="lazy" alt="">
+        <!-- COPY: Boulder Bulls -->
+        <h2>Boulder Bulls</h2>
+      </div>
+      <div class="words">
+        <p>Youth sports demand more from families than ever before. I built this app to help basketball parents stay on top of game schedules and venue changes. On game and tournament days it goes live, with scores on the Lock Screen and a notification when something changes.</p>
+        <a class="link" href="https://56northstudio.com/bulls/">See Boulder Bulls</a>
+      </div>
+      <div class="phones">
+        <img src="img/bulls-three-teams.webp" width="732" height="1490" loading="lazy" alt="Boulder Bulls showing three teams in one color-coded list">
+        <img src="img/bulls-tonight.webp" width="732" height="1490" loading="lazy" alt="Boulder Bulls showing tonight’s practice at poster size">
+        <img src="img/bulls-lock-screen.webp" width="732" height="1529" loading="lazy" alt="Lock Screen on game day with a back to back game card">
+      </div>
+    </section>
+
+    <div class="pair">
+      <!-- ==================== THE 12 ERAS METHOD ==================== -->
+      <section class="words half eras">
+        <img class="icon" src="img/icon-12eras.webp" width="256" height="256" loading="lazy" alt="">
+        <!-- COPY: The 12 Eras Method -->
+        <h2>The 12 Eras Method</h2>
+        <p>Marissa Pastrana created a year of guided journaling, split into twelve 30-day Eras. I’m designing and building an immersive companion app experience. Start with any Era, whenever you’re ready. Coming to iPhone and iPad.</p>
+        <a class="link" href="https://the12erasmethod.com">Join the waitlist</a>
+      </section>
+
+      <!-- ==================== SCHOOLCASE ==================== -->
+      <section class="words half schoolcase">
+        <img class="icon" src="img/icon-schoolcase.webp" width="256" height="256" loading="lazy" alt="">
+        <!-- COPY: Schoolcase -->
+        <h2>Schoolcase</h2>
+        <p>Schools and teams send parents more email than anyone can keep up with. I co-founded Schoolcase with <a href="https://shiflett.org">Chris Shiflett</a> to fix that. Forward the emails, even the ones you haven’t read, and it turns them into a to-do list the whole family can see.</p>
+        <a class="link" href="https://schoolcase.app">Go to Schoolcase</a>
+      </section>
+    </div>
+
+    <!-- ==================== FIN'S ADVENTURE ==================== -->
+    <section class="band fin">
+      <div class="words">
+        <img class="icon" src="img/icon-fin.webp" width="256" height="256" loading="lazy" alt="">
+        <!-- COPY: Fin's Adventure -->
+        <h2>Fin’s Adventure</h2>
+        <p>A mobile game about a race across space and time. Chapter 1 coming spring 2027.</p>
+        <a class="link" href="https://56northstudio.com/fin/">See Fin’s Adventure</a>
+      </div>
+      <img class="poster" src="img/fin-poster.webp" width="1400" height="1444" loading="lazy" alt="Fin and the cast of Fin’s Adventure facing a towering robot">
+    </section>
+
+    <!-- ==================== PORTAL ==================== -->
+    <section class="band portal">
+      <div class="words">
+        <img class="icon" src="img/icon-portal.svg" width="1024" height="1024" loading="lazy" alt="">
+        <!-- COPY: Portal -->
+        <h2>Portal</h2>
+        <p>I spent a morning clearing years of promotions out of my inbox and wanted a way to keep them from piling up again. Portal turns them into a magazine made just for you, with the deals about to end up front. Invite only for now.</p>
+        <a class="link" href="https://dailyportal.co/#invite">Request an invite</a>
+      </div>
+      <div class="screens">
+        <img class="desktop" src="img/portal-desktop.webp" width="1600" height="1350" loading="lazy" alt="Portal’s front page for December 17: a brass weather station on the cover and a red column of deals ending soon">
+        <img class="phone" src="img/portal-phone.webp" width="560" height="1218" loading="lazy" alt="The same front page on a phone">
+      </div>
+    </section>
+
   </main>
 
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var img = document.querySelector('.portrait-frame img');
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="end">
+    <!-- COPY: footer -->
+    <p class="hello">Say hello.</p>
+    <div class="ways">
+      <a class="link" href="mailto:hi@danstorch.com">hi@danstorch.com</a>
+      <a class="link" href="https://www.linkedin.com/in/danstorch" rel="me">LinkedIn</a>
+    </div>
+  </footer>
 
-      // One orchestrated reveal once the portrait has decoded.
-      function ready() { root.classList.add('is-ready'); }
-      if (img.complete) { ready(); }
-      else {
-        img.addEventListener('load', ready, { once: true });
-        img.addEventListener('error', ready, { once: true });
-        setTimeout(ready, 2500); // never leave the page blank
-      }
-
-      // Copy email with clear feedback, then reset.
-      var btn = document.getElementById('copy-email');
-      var email = 'dan@danstorch.com';
-      var timer;
-      btn.addEventListener('click', function () {
-        function done(ok) {
-          btn.textContent = ok ? 'Copied' : 'Copy failed';
-          btn.dataset.copied = ok ? 'true' : 'false';
-          clearTimeout(timer);
-          timer = setTimeout(function () {
-            btn.textContent = 'Copy email';
-            delete btn.dataset.copied;
-          }, 1800);
-        }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(email).then(function () { done(true); }, function () { done(false); });
-        } else {
-          var ta = document.createElement('textarea');
-          ta.value = email; ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed'; ta.style.opacity = '0';
-          document.body.appendChild(ta); ta.select();
-          var ok = false;
-          try { ok = document.execCommand('copy'); } catch (e) {}
-          document.body.removeChild(ta);
-          done(ok);
-        }
-      });
-    })();
-  </script>
 </body>
 </html>

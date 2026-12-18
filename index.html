@@ -26,6 +26,49 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
+  <!-- Who this site is, for search engines and other software. Keep it in step with the copy on the page. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://danstorch.com/#dan",
+        "name": "Dan Storch",
+        "url": "https://danstorch.com/",
+        "image": "https://danstorch.com/img/dan-sky.jpg",
+        "description": "Dan Storch designs and builds apps and experiences at 56North, his studio in Boulder, Colorado.",
+        "email": "mailto:hi@danstorch.com",
+        "worksFor": { "@id": "https://56northstudio.com/#studio" },
+        "sameAs": [
+          "https://www.linkedin.com/in/danstorch"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://56northstudio.com/#studio",
+        "name": "56North Studio",
+        "url": "https://56northstudio.com/",
+        "founder": { "@id": "https://danstorch.com/#dan" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Boulder",
+          "addressRegion": "CO",
+          "addressCountry": "US"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://danstorch.com/#website",
+        "url": "https://danstorch.com/",
+        "name": "Dan Storch",
+        "about": { "@id": "https://danstorch.com/#dan" },
+        "publisher": { "@id": "https://danstorch.com/#dan" }
+      }
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">

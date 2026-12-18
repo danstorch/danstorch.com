@@ -127,7 +127,7 @@
     .bulls .phones img:nth-child(2) { margin-top: 0; }
 
     .pair { display: flex; flex-wrap: wrap; }
-    .half { flex: 1 1 400px; justify-content: flex-start; gap: 22px; padding: clamp(44px, 4.6vw, 68px) var(--side); }
+    .half { flex: 1 1 380px; justify-content: flex-start; gap: 22px; padding: clamp(44px, 4.6vw, 68px) var(--side); }
     .half h2 { font-size: clamp(49px, 5.32vw, 76px); line-height: 0.9; letter-spacing: -0.03em; }
     .eras { background: #BFE99F; color: #14300A; }
     .schoolcase { background: #FFFFFF; color: #161616; }
@@ -138,7 +138,7 @@
 
     .portal { background: #B91D18; color: #FFFFFF; padding-block: var(--band); padding-right: 0; gap: 48px clamp(32px, 4vw, 64px); align-items: center; }
     .portal .words { flex: 2 1 360px; padding-right: 20px; }
-    .portal .screens { position: relative; flex: 5 1 340px; min-width: 0; padding-bottom: clamp(48px, 5vw, 72px); }
+    .portal .screens { position: relative; flex: 5 1 340px; min-width: 0; max-width: 990px; padding-bottom: clamp(48px, 5vw, 72px); }
     .portal .desktop { width: 93%; height: auto; padding: clamp(6px, 0.9vw, 12px); background: #FFFFFF; border: 1px solid #000000; }
     .portal .phone { position: absolute; right: clamp(20px, 2vw, 28px); bottom: 0; width: 28%; max-width: 230px; height: auto; border-radius: clamp(14px, 2vw, 26px); box-shadow: 0 0 0 clamp(4px, 0.5vw, 7px) #161616; }
 
@@ -148,11 +148,46 @@
     .end .ways { display: flex; flex-wrap: wrap; gap: 0 clamp(28px, 3vw, 44px); }
     .end .link { font-size: clamp(23px, 2.19vw, 31px); }
 
-    /* ---- tablets and phones: words on top, the sky fades in behind them ---- */
+    /* ==== BREAKPOINTS: 900, 780, 560, 430, 350 ==== */
+
+    /* ---- 900 and under (tablets upright, phones): the header, Orbit and Portal stack.
+            Header: words on top, the sky fades in behind them. ---- */
     @media (max-width: 900px) {
       .top { min-height: 0; }
       .say { padding: 28px var(--side) 0; }
       .sky { position: static; height: auto; margin-top: -26%; -webkit-mask-image: linear-gradient(transparent, #000 30%); mask-image: linear-gradient(transparent, #000 30%); }
+      .orbit .words, .orbit .phones, .portal .words, .portal .screens { flex-basis: 100%; }
+    }
+
+    /* ---- 561 to 900: crop the header photo so the header is not taller than the screen ---- */
+    @media (min-width: 561px) and (max-width: 900px) {
+      .sky { aspect-ratio: 5 / 4; object-position: 0 34%; margin-top: -14%; }
+    }
+
+    /* ---- 780 and under: 12 Eras and Schoolcase stack, and so does Fin's Adventure,
+            with its poster edge to edge and fading in from the top ---- */
+    @media (max-width: 780px) {
+      .half { flex-basis: 100%; }
+      .fin .words { flex-basis: 100%; padding-bottom: 0; }
+      .fin .poster { flex: 1 0 calc(100% + var(--side)); margin-left: calc(-1 * var(--side)); -webkit-mask-image: linear-gradient(transparent, #000 28%); mask-image: linear-gradient(transparent, #000 28%); }
+    }
+
+    /* ---- 561 to 780: the three Boulder Bulls phones shrink so all three fit ---- */
+    @media (min-width: 561px) and (max-width: 780px) {
+      .bulls .phones { --phone: calc((100vw - 2 * var(--side) - 8vw) / 3); gap: 4vw; height: calc(var(--phone) * 1.8); }
+      .bulls .phones img { width: var(--phone); }
+    }
+    /* 560 and under: the middle phone is shown whole and the other two run off the sides */
+
+    /* ---- 430 and under (phones): the headline and Say hello shrink with the screen ---- */
+    @media (max-width: 430px) {
+      h1, .end .hello { font-size: clamp(30px, 9.7vw, 38px); }
+    }
+
+    /* ---- 350 and under (the smallest phones): keep the top bar on one line ---- */
+    @media (max-width: 350px) {
+      .bar { font-size: 16px; column-gap: 12px; }
+      .bar nav { gap: 18px; }
     }
   </style>
 </head>

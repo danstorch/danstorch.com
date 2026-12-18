@@ -1,0 +1,21 @@
+# Dan Storch
+
+> Dan Storch designs and builds apps and experiences at 56North, his studio in Boulder, Colorado.
+
+This site is one page at https://danstorch.com/. It introduces Dan and the apps he is working on. He does the design and the build himself.
+
+## Apps
+
+- [Orbit](https://56northstudio.com/orbit/): A private social app for close friends and family. The timeline is always shown in order, with no algorithm deciding what you see. In TestFlight beta.
+- [Boulder Bulls](https://56northstudio.com/bulls/): An app that helps youth basketball parents stay on top of game schedules and venue changes. On game and tournament days it becomes immersive with Live Activities, scores, timers, and notifications.
+- [The 12 Eras Method](https://the12erasmethod.com): Marissa Pastrana created a year of guided journaling, split into twelve 30-day Eras. Dan is designing and building its companion app. Coming soon to iPhone and iPad.
+- [Schoolcase](https://schoolcase.app): Co-founded with Chris Shiflett. Parents forward the emails schools and teams send them, and Schoolcase turns them into a to-do list the whole family can see.
+- [Fin's Adventure](https://56northstudio.com/fin/): A mobile game about a race across space and time. Chapter 1 is coming in spring 2027.
+- [Portal](https://dailyportal.co/): Turns promotions and newsletters from your inbox into a weekly magazine made just for you. Invite only for now.
+
+## Contact
+
+- [Email](mailto:hi@danstorch.com): hi@danstorch.com
+- [56North Studio](https://56northstudio.com/): Dan's studio
+- [LinkedIn](https://www.linkedin.com/in/danstorch)
+- [GitHub](https://github.com/danstorch)

@@ -123,13 +123,14 @@
     h2 { font-size: 30px; font-weight: 600; line-height: 1.1; letter-spacing: -0.015em; }
 
     /* a row of devices */
-    /* The devices hang from the bottom of the band, each pushed a fixed amount below its edge,
-       so the band always cuts them off the same way however tall the words beside them are. */
+    /* The devices are placed from the bottom of the band, so they sit the same way however tall the
+       words beside them are. A device is either shown whole, a little above the bottom edge, or
+       clearly cut off by it. Never almost whole: that reads as a mistake. */
     .row { flex: 1 1 0; align-self: stretch; min-width: 0; display: flex; align-items: flex-end; gap: calc(var(--ph) * 0.118); padding: 6px 0 0 6px; overflow: hidden; }
     .phone { position: relative; flex: none; width: var(--ph); border-radius: calc(var(--ph) * 0.137); overflow: hidden; background: #0D0D0D; box-shadow: 0 0 0 5px #161616; }
     .phone img { width: 100%; height: auto; }
-    .row .phone { margin-bottom: calc(var(--ph) * -0.09); }
-    .row .phone.low { margin-bottom: calc(var(--ph) * -0.285); }
+    .row .phone { margin-bottom: calc(var(--ph) * 0.1); }        /* whole, above the edge */
+    .row .phone.low { margin-bottom: calc(var(--ph) * -0.3); }   /* cut off by the edge */
     /* Dynamic Island, drawn on screenshots that don't already have one */
     .phone.island::before { content: ""; position: absolute; left: 35%; top: calc(var(--ph) * 0.034); width: 30%; height: calc(var(--ph) * 0.088); border-radius: 99px; background: #000000; }
     .ipad { flex: none; width: calc(var(--ph) * 1.853); height: auto; border-radius: calc(var(--ph) * 0.083); box-shadow: 0 0 0 6px #161616; }

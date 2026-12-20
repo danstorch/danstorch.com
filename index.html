@@ -6,7 +6,7 @@
 
   <!-- COPY: browser tab, search results and link previews -->
   <title>Dan Storch</title>
-  <meta name="description" content="Dan Storch designs and builds apps and experiences at 56North, his studio in Boulder, Colorado.">
+  <meta name="description" content="Dan Storch designs and builds iOS apps, MacOS apps and experiences at 56North, his studio in Boulder, Colorado.">
   <meta property="og:title" content="Dan Storch">
   <meta property="og:description" content="I design and build apps and experiences at 56North, my studio in Boulder, Colorado.">
 
@@ -80,7 +80,7 @@
       /* Page margin, left and right. Past 1920 wide it grows, so the words and pictures
          stay in a 1920 container in the middle while each band's color still runs edge to edge. */
       --side: max(var(--edge), calc(50vw - 888px));
-      --band: clamp(40px, 4.4vw, 64px);   /* space above each band, and below its words */
+      --band: clamp(48px, 6vw, 96px);     /* space above each band, and below its words */
       --gap: clamp(32px, 4.4vw, 64px);    /* between a band's words and its pictures */
       --words: 330px;                     /* width of a band's words column */
       /* Width of one iPhone. Every device on the page is sized from it, so phones and iPads
@@ -123,13 +123,17 @@
     h2 { font-size: 30px; font-weight: 600; line-height: 1.1; letter-spacing: -0.015em; }
 
     /* a row of devices */
-    .row { flex: 1 1 0; min-width: 0; display: flex; align-items: flex-start; gap: calc(var(--ph) * 0.118); height: calc(var(--ph) * 2.108); padding: 6px 0 0 6px; }
+    /* The devices hang from the bottom of the band, each pushed a fixed amount below its edge,
+       so the band always cuts them off the same way however tall the words beside them are. */
+    .row { flex: 1 1 0; align-self: stretch; min-width: 0; display: flex; align-items: flex-end; gap: calc(var(--ph) * 0.118); padding: 6px 0 0 6px; overflow: hidden; }
     .phone { position: relative; flex: none; width: var(--ph); border-radius: calc(var(--ph) * 0.137); overflow: hidden; background: #0D0D0D; box-shadow: 0 0 0 5px #161616; }
     .phone img { width: 100%; height: auto; }
-    .phone.low { margin-top: calc(var(--ph) * 0.196); }
+    .row .phone { margin-bottom: calc(var(--ph) * -0.09); }
+    .row .phone.low { margin-bottom: calc(var(--ph) * -0.285); }
     /* Dynamic Island, drawn on screenshots that don't already have one */
     .phone.island::before { content: ""; position: absolute; left: 35%; top: calc(var(--ph) * 0.034); width: 30%; height: calc(var(--ph) * 0.088); border-radius: 99px; background: #000000; }
     .ipad { flex: none; width: calc(var(--ph) * 1.853); height: auto; border-radius: calc(var(--ph) * 0.083); box-shadow: 0 0 0 6px #161616; }
+    .row .ipad { margin-bottom: calc(var(--ph) * -0.74); }
 
     .orbit { background: #F2EFE8; color: #161616; }
     .bulls { background: #FAC23A; color: #1C1022; }
@@ -145,8 +149,8 @@
     .fin .poster { flex: 1 1 0; min-width: 0; height: clamp(380px, 33vw, 600px); object-fit: cover; object-position: 50% 72%; -webkit-mask-image: linear-gradient(to right, transparent, #000 22%); mask-image: linear-gradient(to right, transparent, #000 22%); }
 
     .portal { background: #B91D18; color: #FFFFFF; }
-    .portal .screens { position: relative; flex: 1 1 0; min-width: 0; height: calc(var(--ph) * 2.55); }
-    .portal .desktop { width: min(84%, calc(var(--ph) * 3.73)); height: auto; padding: 10px; background: #FFFFFF; border: 1px solid #000000; }
+    .portal .screens { position: relative; flex: 1 1 0; align-self: stretch; min-width: 0; min-height: calc(var(--ph) * 2.55); overflow: hidden; }
+    .portal .desktop { width: min(84%, calc(var(--ph) * 3.73)); height: auto; margin-bottom: calc(var(--ph) * -4); padding: 10px; background: #FFFFFF; border: 1px solid #000000; }
     .portal .phone { position: absolute; left: min(70%, calc(var(--ph) * 3.14)); top: calc(var(--ph) * 0.54); background: #EEEEEE; }
     .status { display: flex; justify-content: space-between; align-items: center; height: calc(var(--ph) * 0.147); padding: calc(var(--ph) * 0.015) calc(var(--ph) * 0.108) 0; font-size: calc(var(--ph) * 0.044); font-weight: 600; color: #111111; }
     .status i { width: calc(var(--ph) * 0.064); height: calc(var(--ph) * 0.03); border-radius: 2px; background: #111111; }
@@ -204,7 +208,7 @@
       </header>
 
       <!-- COPY: headline. The 56°N mark is the link to the studio. -->
-      <h1><span class="hi">Hi, I’m Dan.</span> I design and build apps and experiences at <a class="mark" href="https://56northstudio.com"><img src="img/56n-mark.png" width="560" height="200" alt="56North"></a>, my studio in Boulder, Colorado.</h1>
+      <h1><span class="hi">Hi, I’m Dan.</span> I design and build apps and experiences at <a class="mark" href="https://56northstudio.com"><img src="img/56n-mark.png" width="560" height="200" alt="56North"></a>, in Boulder, Colorado.</h1>
     </div>
 
     <img class="photo" src="img/dan-sky-wide.jpg" width="1600" height="1702" fetchpriority="high" alt="Dan Storch outdoors under a wide cloudy sky, with hills on the horizon behind him">
@@ -218,7 +222,7 @@
         <img class="icon" src="img/icon-orbit.webp" width="256" height="256" alt="">
         <!-- COPY: Orbit -->
         <h2>Orbit</h2>
-        <p>A private social app for close friends and family. Your timeline is always shown in order, with no algorithm deciding what you see.</p>
+        <p>A private & personal social app for close friends and family. Share photos and videos, music, what you're listening to and what you're reading... Build your daily brief by syncing your calendar, weather, and up to 10 RSS feeds. Your timeline is chronological, with no algorithm deciding what you see. No ads and no bots, just content from the people you care about most.</p>
         <div class="links">
           <a class="link" href="https://56northstudio.com/orbit/">See Orbit</a>
           <a class="link" href="mailto:orbit@56northstudio.com?subject=Orbit%20TestFlight%20beta%20request">Join the TestFlight beta</a>

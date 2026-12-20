@@ -36,7 +36,7 @@
         "@id": "https://danstorch.com/#dan",
         "name": "Dan Storch",
         "url": "https://danstorch.com/",
-        "image": "https://danstorch.com/img/dan-sky.jpg",
+        "image": "https://danstorch.com/img/dan-sky-wide.jpg",
         "description": "Dan Storch designs and builds apps and experiences at 56North, his studio in Boulder, Colorado.",
         "email": "mailto:hi@danstorch.com",
         "worksFor": { "@id": "https://56northstudio.com/#studio" },
@@ -72,7 +72,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -80,8 +80,12 @@
       /* Page margin, left and right. Past 1920 wide it grows, so the words and pictures
          stay in a 1920 container in the middle while each band's color still runs edge to edge. */
       --side: max(var(--edge), calc(50vw - 888px));
-      --band: clamp(48px, 6vw, 88px);     /* space above and below each band */
-      --gap: clamp(32px, 5vw, 80px);
+      --band: clamp(40px, 4.4vw, 64px);   /* space above each band, and below its words */
+      --gap: clamp(32px, 4.4vw, 64px);    /* between a band's words and its pictures */
+      --words: 330px;                     /* width of a band's words column */
+      /* Width of one iPhone. Every device on the page is sized from it, so phones and iPads
+         stay true to scale with each other. Here: four phones fit beside the words. */
+      --ph: clamp(150px, calc((100vw - 2 * var(--side) - var(--words) - var(--gap) - 11px) / 4.354), 248px);
     }
 
     /* ---- base ---- */
@@ -94,103 +98,98 @@
     a:hover { text-decoration-thickness: 0.12em; }
     :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 
-    p { font-size: clamp(18px, 1.52vw, 22px); line-height: 1.42; max-width: 27em; text-wrap: pretty; }
-    .link, h1 a, p a { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.14em; }
-    .link { align-self: flex-start; padding-block: 10px; font-size: 18px; font-weight: 700; }
+    p { font-size: 17px; line-height: 1.5; max-width: 21em; text-wrap: pretty; }
+    .link, p a { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.16em; }
+    .link { align-self: flex-start; padding-block: 10px; font-size: 15px; font-weight: 600; }
+    .links { display: flex; flex-wrap: wrap; gap: 0 24px; }
 
-    .links { display: flex; flex-wrap: wrap; gap: 0 32px; }
-
-    /* ---- header ---- */
-    .top { position: relative; min-height: clamp(540px, 60vw, 1060px); background: #E6E6E6; color: #111111; overflow: hidden; }
-    .bar { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 28px var(--side) 0; font-size: 17px; font-weight: 600; }
-    .bar nav { display: flex; gap: 28px; }
-    .bar span, .bar a { padding-block: 11px; }
+    /* ---- header: photo on the left half, name, address and headline on the right ---- */
+    .top { display: grid; grid-template-columns: 1fr 1fr; background: #E6E6E6; color: #111111; }
+    .top .side { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-width: 0; padding: 0 var(--side) var(--band) var(--edge); }
+    .top .photo { order: -1; width: 100%; height: clamp(420px, 40vw, 760px); object-fit: cover; object-position: 0 78%; }
+    .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 32px; padding-top: 26px; font-size: 15px; font-weight: 500; }
+    .bar span, .bar a { padding-block: 12px; }
+    .bar a { font-weight: 400; }
     .bar a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
-    .say { position: relative; z-index: 1; padding: clamp(20px, 7.4vw, 136px) var(--side) 0 calc(var(--side) - var(--edge) + min(52%, 998px)); }
-    h1 { font-size: clamp(38px, 4.28vw, 82px); font-weight: 700; line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
-    .sky { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 55.5%; }
+    h1 { font-size: clamp(26px, 2.75vw, 46px); font-weight: 300; line-height: 1.18; letter-spacing: -0.018em; max-width: 13em; text-wrap: balance; }
+    h1 .hi { font-weight: 500; }
+    h1 .mark { white-space: nowrap; }
+    h1 .mark img { display: inline; width: auto; height: 0.72em; vertical-align: -0.015em; }
 
-    /* ---- app bands ---- */
-    .band { display: flex; flex-wrap: wrap; padding-inline: var(--side); overflow: hidden; }
-    .words { display: flex; flex-direction: column; justify-content: center; gap: 24px; min-width: 0; }
-    .icon { width: 104px; height: 104px; }
-    h2 { font-size: clamp(61px, 8.74vw, 125px); font-weight: 800; font-stretch: 75%; line-height: 0.86; letter-spacing: -0.035em; }
+    /* ---- app bands: words on the left, pictures on the right, cut off by the bottom of the band ---- */
+    .band { display: flex; flex-wrap: wrap; gap: 32px var(--gap); padding: var(--band) 0 0 var(--side); overflow: hidden; }
+    .words { flex: 0 0 var(--words); display: flex; flex-direction: column; gap: 14px; min-width: 0; padding-bottom: var(--band); }
+    .icon { width: 56px; height: 56px; margin-bottom: 6px; }
+    h2 { font-size: 30px; font-weight: 600; line-height: 1.1; letter-spacing: -0.015em; }
 
-    .orbit { background: #F2EFE8; color: #161616; column-gap: var(--gap); }
-    .orbit .words { flex: 1 1 400px; padding-block: var(--band); }
-    .orbit .phones { flex: 1 1 320px; min-width: 0; height: clamp(440px, 44vw, 600px); padding-top: clamp(0px, 4vw, 64px); display: flex; justify-content: center; align-items: flex-start; gap: clamp(14px, 2vw, 28px); }
-    .orbit .phones img { width: 47%; max-width: 290px; height: auto; border-radius: 34px; box-shadow: 0 0 0 7px #161616; }
-    .orbit .phones img + img { margin-top: 72px; }
+    /* a row of devices */
+    .row { flex: 1 1 0; min-width: 0; display: flex; align-items: flex-start; gap: calc(var(--ph) * 0.118); height: calc(var(--ph) * 2.108); padding: 6px 0 0 6px; }
+    .phone { position: relative; flex: none; width: var(--ph); border-radius: calc(var(--ph) * 0.137); overflow: hidden; background: #0D0D0D; box-shadow: 0 0 0 5px #161616; }
+    .phone img { width: 100%; height: auto; }
+    .phone.low { margin-top: calc(var(--ph) * 0.196); }
+    /* Dynamic Island, drawn on screenshots that don't already have one */
+    .phone.island::before { content: ""; position: absolute; left: 35%; top: calc(var(--ph) * 0.034); width: 30%; height: calc(var(--ph) * 0.088); border-radius: 99px; background: #000000; }
+    .ipad { flex: none; width: calc(var(--ph) * 1.853); height: auto; border-radius: calc(var(--ph) * 0.083); box-shadow: 0 0 0 6px #161616; }
 
-    .bulls { background: #FAC23A; color: #1C1022; padding-top: var(--band); gap: 24px clamp(40px, 10vw, 144px); align-items: flex-end; }
-    .bulls .words { flex: 1 1 400px; }
-    .bulls .words + .words { gap: 16px; }
-    .bulls .phones { flex: 1 0 100%; min-width: 0; height: clamp(380px, 41vw, 580px); margin-top: clamp(12px, 2.8vw, 40px); display: flex; justify-content: center; align-items: flex-start; gap: clamp(16px, 4vw, 56px); }
-    .bulls .phones img { flex: none; width: clamp(216px, 24vw, 330px); height: auto; margin-top: clamp(36px, 5vw, 72px); }
-    .bulls .phones img:nth-child(2) { margin-top: 0; }
+    .orbit { background: #F2EFE8; color: #161616; }
+    .bulls { background: #FAC23A; color: #1C1022; }
+    .eras { background: #BFE99F; color: #14300A; }
 
-    .pair { display: flex; flex-wrap: wrap; }
-    .half { flex: 1 1 380px; justify-content: flex-start; gap: 22px; padding: clamp(44px, 4.6vw, 68px) var(--side); }
-    .half h2 { font-size: clamp(49px, 5.32vw, 76px); line-height: 0.9; letter-spacing: -0.03em; }
-    .eras { background: #BFE99F; color: #14300A; padding-right: var(--edge); }
-    .schoolcase { background: #FFFFFF; color: #161616; padding-left: var(--edge); }
+    .schoolcase { background: #FFFFFF; color: #161616; padding-right: var(--side); padding-bottom: var(--band); }
+    .schoolcase .words { padding-bottom: 0; }
+    .schoolcase .more { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+    .schoolcase .more p { max-width: 32em; }
 
-    .fin { background: #05100F; color: #A6F5DC; padding-right: 0; }
-    .fin .words { flex: 1 1 400px; padding-block: var(--band); padding-right: clamp(20px, 2vw, 32px); }
-    .fin .poster { flex: 1 1 340px; min-width: 0; height: clamp(400px, 48vw, 680px); object-fit: cover; object-position: 50% 78%; -webkit-mask-image: linear-gradient(to right, transparent, #000 28%); mask-image: linear-gradient(to right, transparent, #000 28%); }
+    .fin { background: #05100F; color: #A6F5DC; padding-top: 0; }
+    .fin .words { padding-top: var(--band); }
+    .fin .poster { flex: 1 1 0; min-width: 0; height: clamp(380px, 33vw, 600px); object-fit: cover; object-position: 50% 72%; -webkit-mask-image: linear-gradient(to right, transparent, #000 22%); mask-image: linear-gradient(to right, transparent, #000 22%); }
 
-    .portal { background: #B91D18; color: #FFFFFF; padding-block: var(--band); padding-right: calc(var(--side) - var(--edge)); gap: 48px clamp(32px, 4vw, 64px); align-items: center; }
-    .portal .words { flex: 2 1 360px; padding-right: 20px; }
-    .portal .screens { position: relative; flex: 5 1 340px; min-width: 0; max-width: 990px; padding-bottom: clamp(48px, 5vw, 72px); }
-    .portal .desktop { width: 93%; height: auto; padding: clamp(6px, 0.9vw, 12px); background: #FFFFFF; border: 1px solid #000000; }
-    .portal .phone { position: absolute; right: clamp(20px, 2vw, 28px); bottom: 0; width: 28%; max-width: 230px; height: auto; border-radius: clamp(14px, 2vw, 26px); box-shadow: 0 0 0 clamp(4px, 0.5vw, 7px) #161616; }
+    .portal { background: #B91D18; color: #FFFFFF; }
+    .portal .screens { position: relative; flex: 1 1 0; min-width: 0; height: calc(var(--ph) * 2.55); }
+    .portal .desktop { width: min(84%, calc(var(--ph) * 3.73)); height: auto; padding: 10px; background: #FFFFFF; border: 1px solid #000000; }
+    .portal .phone { position: absolute; left: min(70%, calc(var(--ph) * 3.14)); top: calc(var(--ph) * 0.54); background: #EEEEEE; }
+    .status { display: flex; justify-content: space-between; align-items: center; height: calc(var(--ph) * 0.147); padding: calc(var(--ph) * 0.015) calc(var(--ph) * 0.108) 0; font-size: calc(var(--ph) * 0.044); font-weight: 600; color: #111111; }
+    .status i { width: calc(var(--ph) * 0.064); height: calc(var(--ph) * 0.03); border-radius: 2px; background: #111111; }
 
     /* ---- footer ---- */
-    .end { background: #E6E6E6; color: #111111; padding: clamp(56px, 6vw, 92px) var(--side); display: flex; flex-direction: column; gap: 12px; }
-    .end .hello { font-size: clamp(38px, 4.28vw, 82px); font-weight: 700; line-height: 1.04; letter-spacing: -0.03em; }
-    .end .ways { display: flex; flex-wrap: wrap; gap: 0 clamp(28px, 3vw, 44px); }
-    .end .link { font-size: clamp(23px, 2.19vw, 31px); }
+    .end { background: #E6E6E6; color: #111111; padding: var(--band) var(--side); display: flex; flex-direction: column; gap: 6px; }
+    .end .hello { font-size: 30px; font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; }
+    .end .ways { display: flex; flex-wrap: wrap; gap: 0 28px; }
+    .end .link { font-size: 17px; }
 
-    /* ==== BREAKPOINTS: 900, 780, 560, 430, 350 ==== */
+    /* ==== BREAKPOINTS: 1279, 900, 700 ==== */
 
-    /* ---- 900 and under (tablets upright, phones): the header, Orbit and Portal stack.
-            Header: words on top, the sky fades in behind them. ---- */
+    /* ---- 1279 and under: in each band the words go on top and the pictures underneath.
+            Four phones fit across the page. ---- */
+    @media (max-width: 1279px) {
+      :root { --ph: min(204px, calc((100vw - 2 * var(--side) - 11px) / 4.354)); }
+      .words { flex-basis: 100%; padding-bottom: 0; padding-right: var(--side); }
+      .words p { max-width: 30em; }
+      .row, .portal .screens, .schoolcase .more { flex-basis: 100%; }
+      .fin .poster { flex: 0 0 calc(100% + var(--side)); margin-left: calc(-1 * var(--side)); height: clamp(300px, 48vw, 560px); -webkit-mask-image: linear-gradient(transparent, #000 26%); mask-image: linear-gradient(transparent, #000 26%); }
+    }
+
+    /* ---- 900 and under (tablets upright, phones): the header stacks, words first, photo underneath ---- */
     @media (max-width: 900px) {
-      .top { min-height: 0; }
-      .say { padding: 28px var(--side) 0; }
-      .sky { position: static; height: auto; margin-top: -26%; -webkit-mask-image: linear-gradient(transparent, #000 30%); mask-image: linear-gradient(transparent, #000 30%); }
-      .orbit .words, .orbit .phones, .portal .words, .portal .screens { flex-basis: 100%; }
+      .top { grid-template-columns: 1fr; }
+      .top .side { gap: 28px; padding: 0 var(--side) 36px; }
+      .top .photo { order: 0; height: auto; aspect-ratio: 4 / 3; }
+      h1 { font-size: clamp(26px, 4.6vw, 38px); }
     }
 
-    /* ---- 561 to 900: crop the header photo so the header is not taller than the screen ---- */
-    @media (min-width: 561px) and (max-width: 900px) {
-      .sky { aspect-ratio: 5 / 4; object-position: 0 34%; margin-top: -14%; }
+    /* ---- 700 and under (phones): two phones per band, so nothing is cut off at the side.
+            The iPads and Orbit's third and fourth phones are left out. ---- */
+    @media (max-width: 700px) {
+      :root { --ph: min(204px, calc((100vw - 2 * var(--side) - 11px) / 2.118)); }
+      .row .roomy { display: none; }
+      .portal .screens { --ph: min(204px, 34vw); margin-right: var(--side); }
+      .portal .desktop { width: 84%; }
+      .portal .phone { left: auto; right: 5px; }
     }
 
-    /* ---- 780 and under: 12 Eras and Schoolcase stack, and so does Fin's Adventure,
-            with its poster edge to edge and fading in from the top ---- */
-    @media (max-width: 780px) {
-      .half { flex-basis: 100%; }
-      .fin .words { flex-basis: 100%; padding-bottom: 0; }
-      .fin .poster { flex: 1 0 calc(100% + var(--side)); margin-left: calc(-1 * var(--side)); -webkit-mask-image: linear-gradient(transparent, #000 28%); mask-image: linear-gradient(transparent, #000 28%); }
-    }
-
-    /* ---- 561 to 780: the three Boulder Bulls phones shrink so all three fit ---- */
-    @media (min-width: 561px) and (max-width: 780px) {
-      .bulls .phones { --phone: calc((100vw - 2 * var(--side) - 8vw) / 3); gap: 4vw; height: calc(var(--phone) * 1.8); }
-      .bulls .phones img { width: var(--phone); }
-    }
-    /* 560 and under: the middle phone is shown whole and the other two run off the sides */
-
-    /* ---- 430 and under (phones): the headline and Say hello shrink with the screen ---- */
-    @media (max-width: 430px) {
-      h1, .end .hello { font-size: clamp(30px, 9.7vw, 38px); }
-    }
-
-    /* ---- 350 and under (the smallest phones): keep the top bar on one line ---- */
-    @media (max-width: 350px) {
-      .bar { font-size: 16px; column-gap: 12px; }
-      .bar nav { gap: 18px; }
+    /* ---- 560 and under: the header photo is shown almost whole ---- */
+    @media (max-width: 560px) {
+      .top .photo { aspect-ratio: 1 / 1; }
     }
   </style>
 </head>
@@ -198,20 +197,17 @@
 
   <!-- ==================== HEADER ==================== -->
   <div class="top">
-    <header class="bar">
-      <span>Dan Storch</span>
-      <nav aria-label="Links">
-        <a href="mailto:hi@danstorch.com">Email</a>
-        <a href="https://56northstudio.com">56North Studio</a>
-      </nav>
-    </header>
+    <div class="side">
+      <header class="bar">
+        <span>Dan Storch</span>
+        <a href="mailto:hi@danstorch.com">hi@danstorch.com</a>
+      </header>
 
-    <div class="say">
-      <!-- COPY: headline -->
-      <h1>Hi, I’m Dan. I design and build apps and experiences at <a href="https://56northstudio.com">56North</a>, my studio in Boulder, Colorado.</h1>
+      <!-- COPY: headline. The 56°N mark is the link to the studio. -->
+      <h1><span class="hi">Hi, I’m Dan.</span> I design and build apps and experiences at <a class="mark" href="https://56northstudio.com"><img src="img/56n-mark.png" width="560" height="200" alt="56North"></a>, my studio in Boulder, Colorado.</h1>
     </div>
 
-    <img class="sky" src="img/dan-sky.jpg" width="2316" height="3088" fetchpriority="high" alt="Dan Storch outdoors above a wide valley, with mountains and a cloudy sky behind him">
+    <img class="photo" src="img/dan-sky-wide.jpg" width="1600" height="1702" fetchpriority="high" alt="Dan Storch outdoors under a wide cloudy sky, with hills on the horizon behind him">
   </div>
 
   <main>
@@ -228,9 +224,11 @@
           <a class="link" href="mailto:orbit@56northstudio.com?subject=Orbit%20TestFlight%20beta%20request">Join the TestFlight beta</a>
         </div>
       </div>
-      <div class="phones">
-        <img src="img/orbit-profile.webp" width="640" height="1391" loading="lazy" alt="Orbit profile page with listening, reading and watching lists">
-        <img src="img/orbit-new-post.webp" width="640" height="1391" loading="lazy" alt="Orbit new post screen with a sunrise photo and a song">
+      <div class="row">
+        <div class="phone island"><img src="img/orbit-profile.webp" width="640" height="1391" loading="lazy" alt="Orbit profile page with listening, reading and watching lists"></div>
+        <div class="phone island low"><img src="img/orbit-feed.webp" width="640" height="1391" loading="lazy" alt="Orbit timeline with a photo board and a song"></div>
+        <div class="phone island roomy"><img src="img/orbit-listening.webp" width="640" height="1391" loading="lazy" alt="Orbit Listening list of songs shared by friends"></div>
+        <div class="phone island low roomy"><img src="img/orbit-new-post.webp" width="640" height="1391" loading="lazy" alt="Orbit new post screen with a sunrise photo and a song"></div>
       </div>
     </section>
 
@@ -240,37 +238,44 @@
         <img class="icon" src="img/icon-bulls.webp" width="256" height="256" loading="lazy" alt="">
         <!-- COPY: Boulder Bulls -->
         <h2>Boulder Bulls</h2>
-      </div>
-      <div class="words">
         <p>Youth sports demand more from families than ever before. I built this app to help basketball parents stay on top of game schedules and venue changes. On game and tournament days it becomes immersive with Live Activities, scores, timers, and notifications.</p>
         <a class="link" href="https://56northstudio.com/bulls/">See Boulder Bulls</a>
       </div>
-      <div class="phones">
-        <img src="img/bulls-three-teams.webp" width="732" height="1490" loading="lazy" alt="Boulder Bulls showing three teams in one color-coded list">
-        <img src="img/bulls-tonight.webp" width="732" height="1490" loading="lazy" alt="Boulder Bulls showing tonight’s practice at poster size">
-        <img src="img/bulls-lock-screen.webp" width="732" height="1529" loading="lazy" alt="Lock Screen on game day with a back to back game card">
+      <div class="row">
+        <img class="ipad roomy" src="img/bulls-ipad-stats.webp" width="900" height="1371" loading="lazy" alt="Boulder Bulls on iPad: season stats">
+        <div class="phone low"><img src="img/bulls-phone-tonight.webp" width="656" height="1452" loading="lazy" alt="Boulder Bulls on iPhone showing tonight’s practice at poster size"></div>
+        <div class="phone"><img src="img/bulls-phone-lock-screen.webp" width="688" height="1507" loading="lazy" alt="Lock Screen on game day with a back to back game card"></div>
       </div>
     </section>
 
-    <div class="pair">
-      <!-- ==================== THE 12 ERAS METHOD ==================== -->
-      <section class="words half eras">
+    <!-- ==================== THE 12 ERAS METHOD ==================== -->
+    <section class="band eras">
+      <div class="words">
         <img class="icon" src="img/icon-12eras.webp" width="256" height="256" loading="lazy" alt="">
         <!-- COPY: The 12 Eras Method -->
         <h2>The 12 Eras Method</h2>
         <p>Marissa Pastrana created a year of guided journaling, split into twelve 30-day Eras. I’m designing and building a companion app experience. Coming soon to iPhone and iPad.</p>
         <a class="link" href="https://the12erasmethod.com">Join the waitlist</a>
-      </section>
+      </div>
+      <div class="row">
+        <img class="ipad roomy" src="img/eras-ipad-eras.webp" width="900" height="1371" loading="lazy" alt="The 12 Eras Method on iPad: all twelve Eras as cards">
+        <div class="phone island low"><img src="img/eras-phone-day.webp" width="640" height="1391" loading="lazy" alt="A day’s question in the 30-Day Challenge Era"></div>
+        <div class="phone island"><img src="img/eras-phone-affirmation.webp" width="640" height="1391" loading="lazy" alt="An affirmation card: I build self-trust by keeping promises to myself."></div>
+      </div>
+    </section>
 
-      <!-- ==================== SCHOOLCASE ==================== -->
-      <section class="words half schoolcase">
+    <!-- ==================== SCHOOLCASE (no picture yet) ==================== -->
+    <section class="band schoolcase">
+      <div class="words">
         <img class="icon" src="img/icon-schoolcase.webp" width="256" height="256" loading="lazy" alt="">
-        <!-- COPY: Schoolcase -->
         <h2>Schoolcase</h2>
+      </div>
+      <div class="more">
+        <!-- COPY: Schoolcase -->
         <p>Schools and teams send parents more email than anyone can keep up with. I co-founded Schoolcase with <a href="https://shiflett.org">Chris Shiflett</a> to fix that. Forward the emails, even the ones you haven’t read, and it turns them into a to-do list the whole family can see.</p>
         <a class="link" href="https://schoolcase.app">Go to Schoolcase</a>
-      </section>
-    </div>
+      </div>
+    </section>
 
     <!-- ==================== FIN'S ADVENTURE ==================== -->
     <section class="band fin">
@@ -295,7 +300,10 @@
       </div>
       <div class="screens">
         <img class="desktop" src="img/portal-desktop.webp" width="1600" height="1350" loading="lazy" alt="Portal’s front page for December 17: a brass weather station on the cover and a red column of deals ending soon">
-        <img class="phone" src="img/portal-phone.webp" width="560" height="1218" loading="lazy" alt="The same front page on a phone">
+        <div class="phone island">
+          <div class="status" aria-hidden="true"><span>9:41</span><i></i></div>
+          <img src="img/portal-phone.webp" width="560" height="1218" loading="lazy" alt="The same front page on a phone">
+        </div>
       </div>
     </section>
 
@@ -308,6 +316,7 @@
     <div class="ways">
       <a class="link" href="mailto:hi@danstorch.com">hi@danstorch.com</a>
       <a class="link" href="https://www.linkedin.com/in/danstorch" rel="me">LinkedIn</a>
+      <a class="link" href="https://56northstudio.com">56North Studio</a>
     </div>
   </footer>
 

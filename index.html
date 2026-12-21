@@ -157,7 +157,9 @@
     .status i { width: calc(var(--ph) * 0.064); height: calc(var(--ph) * 0.03); border-radius: 2px; background: #111111; }
 
     /* ---- footer ---- */
-    .end { background: #E6E6E6; color: #111111; padding: var(--band) var(--side); display: flex; flex-direction: column; gap: 6px; }
+    /* Two columns: Say hello takes the left two thirds, Friends starts at the right third. */
+    .end { background: #E6E6E6; color: #111111; padding: var(--band) var(--side); display: grid; grid-template-columns: 2fr 1fr; gap: 32px 0; }
+    .end .col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
     .end .hello { font-size: 30px; font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; }
     .end .ways { display: flex; flex-wrap: wrap; gap: 0 28px; }
     .end .link { font-size: 17px; }
@@ -167,8 +169,14 @@
     /* ---- 1279 and under: in each band the words go on top and the pictures underneath.
             Four phones fit across the page. ---- */
     @media (max-width: 1279px) {
-      :root { --ph: min(204px, calc((100vw - 2 * var(--side) - 11px) / 4.354)); }
+      /* four phones fill the width between the page margins */
+      :root { --ph: calc((100vw - 2 * var(--side) - 11px) / 4.354); }
       .words { flex-basis: 100%; padding-bottom: 0; padding-right: var(--side); }
+      /* every row runs from the left margin to the right margin, whatever it holds */
+      .row { justify-content: space-between; padding-right: calc(var(--side) + 5px); }
+      .portal .screens { margin-right: var(--side); }
+      .portal .desktop { width: 84%; }
+      .portal .phone { left: auto; right: 5px; }
       .words p { max-width: 30em; }
       .row, .portal .screens, .schoolcase .more { flex-basis: 100%; }
       .fin .poster { flex: 0 0 calc(100% + var(--side)); margin-left: calc(-1 * var(--side)); height: clamp(300px, 48vw, 560px); -webkit-mask-image: linear-gradient(transparent, #000 26%); mask-image: linear-gradient(transparent, #000 26%); }
@@ -186,10 +194,10 @@
             The iPads and Orbit's third and fourth phones are left out. ---- */
     @media (max-width: 700px) {
       :root { --ph: min(204px, calc((100vw - 2 * var(--side) - 11px) / 2.118)); }
+      .row { justify-content: flex-start; padding-right: 0; }
       .row .roomy { display: none; }
-      .portal .screens { --ph: min(204px, 34vw); margin-right: var(--side); }
-      .portal .desktop { width: 84%; }
-      .portal .phone { left: auto; right: 5px; }
+      .portal .screens { --ph: min(204px, 34vw); }
+      .end { grid-template-columns: 1fr; }
     }
 
     /* ---- 560 and under: the header photo is shown almost whole ---- */
@@ -223,7 +231,7 @@
         <img class="icon" src="img/icon-orbit.webp" width="256" height="256" alt="">
         <!-- COPY: Orbit -->
         <h2>Orbit</h2>
-        <p>A private & personal social app for close friends and family. Share photos and videos, music, what you're listening to and what you're reading... Build your daily brief by syncing your calendar, weather, and up to 10 RSS feeds. Your timeline is chronological, with no algorithm deciding what you see. No ads and no bots, just content from the people you care about most.</p>
+        <p>A private & personal social app for close friends and family. Share photos, videos, music, what you're listening to and what you're reading... Build a daily brief by syncing your calendar, weather, and up to 10 RSS feeds.</p><p>Your timeline is chronological, with no algorithm deciding what you see. No ads and no bots, just content from the people you care about most.</p>
         <div class="links">
           <a class="link" href="https://56northstudio.com/orbit/">See Orbit</a>
           <a class="link" href="mailto:orbit@56northstudio.com?subject=Orbit%20TestFlight%20beta%20request">Join the TestFlight beta</a>
@@ -243,7 +251,7 @@
         <img class="icon" src="img/icon-bulls.webp" width="256" height="256" loading="lazy" alt="">
         <!-- COPY: Boulder Bulls -->
         <h2>Boulder Bulls</h2>
-        <p>Youth sports demand more from families than ever before. I built this app to help basketball parents stay on top of game schedules and venue changes. On game and tournament days it becomes immersive with Live Activities, scores, timers, and notifications.</p>
+        <p>Youth sports demand more from families than ever before. I built this app to help basketball parents stay on top of game schedules and venue changes.</p><p>On game and tournament days the app becomes immersive with Live Activities, scores, timers, and notifications.</p>
         <a class="link" href="https://56northstudio.com/bulls/">See Boulder Bulls</a>
       </div>
       <div class="row">
@@ -258,8 +266,8 @@
       <div class="words">
         <img class="icon" src="img/icon-12eras.webp" width="256" height="256" loading="lazy" alt="">
         <!-- COPY: The 12 Eras Method -->
-        <h2>The 12 Eras Method</h2>
-        <p>Marissa Pastrana created a year of guided journaling, split into twelve 30-day Eras. I’m designing and building a companion app experience. Coming soon to iPhone and iPad.</p>
+        <h2>The 12 Eras Method™</h2>
+        <p>Marissa Pastrana created a year of guided journaling, split into twelve 30-day Eras. I’m designing and building a companion app experience for her upcoming book.</p><p>Coming soon to iPhone and iPad.</p>
         <a class="link" href="https://the12erasmethod.com">Join the waitlist</a>
       </div>
       <div class="row">
@@ -277,7 +285,7 @@
       </div>
       <div class="more">
         <!-- COPY: Schoolcase -->
-        <p>Schools and teams send parents more email than anyone can keep up with. I co-founded Schoolcase with <a href="https://shiflett.org">Chris Shiflett</a> to fix that. Forward the emails, even the ones you haven’t read, and it turns them into a to-do list the whole family can see.</p>
+        <p>Schools and teams send parents more email than anyone can keep up with and most, if not all, is important. I co-founded Schoolcase with <a href="https://shiflett.org">Chris Shiflett</a> to fix that. Forward the emails, and it turns them into a shared to-do list that all parents and guardians can see.</p>
         <a class="link" href="https://schoolcase.app">Go to Schoolcase</a>
       </div>
     </section>
@@ -316,12 +324,28 @@
 
   <!-- ==================== FOOTER ==================== -->
   <footer class="end">
-    <!-- COPY: footer -->
-    <p class="hello">Say hello.</p>
-    <div class="ways">
-      <a class="link" href="mailto:hi@danstorch.com">hi@danstorch.com</a>
-      <a class="link" href="https://www.linkedin.com/in/danstorch" rel="me">LinkedIn</a>
-      <a class="link" href="https://56northstudio.com">56North Studio</a>
+    <div class="col">
+      <!-- COPY: footer -->
+      <p class="hello">Where to find me</p>
+      <div class="ways">
+        <a class="link" href="mailto:hi@danstorch.com">hi@danstorch.com</a>
+      </div>
+      <div class="ways">
+        <a class="link" href="https://56northstudio.com">56North Studio</a>
+      </div>
+      <div class="ways">
+        <a class="link" href="https://instagram.com/danstorch">Instagram</a>
+      </div>
+    </div>
+    <div class="col">
+      <!-- COPY: friends. Add a friend as one more link in this list. -->
+      <h2 class="hello">Where to find some friends</h2>
+      <div class="ways">
+        <a class="link" href="https://studioworks.app">Studioworks</a>
+        <a class="link" href="https://hideandseek.bot">Hide and Seek</a>
+        <a class="link" href="https://faculty.com">Faculty</a>
+        <a class="link" href="https://yakodasupply.com">Yakoda Supply</a>
+      </div>
     </div>
   </footer>
 

@@ -112,14 +112,10 @@
     .link { align-self: flex-start; padding-block: 10px; font-size: 15px; font-weight: 600; }
     .links { display: flex; flex-wrap: wrap; gap: 0 24px; }
 
-    /* ---- header: photo on the left half, name, address and headline on the right ---- */
+    /* ---- header: photo on the left half, the headline at the bottom of the right half. Nothing else. ---- */
     .top { display: grid; grid-template-columns: 1fr 1fr; background: #E6E6E6; color: #111111; }
-    .top .side { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-width: 0; padding: 0 var(--side) var(--band) var(--edge); }
+    .top .side { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; padding: var(--band) var(--side) var(--band) var(--edge); }
     .top .photo { order: -1; width: 100%; height: clamp(420px, 40vw, 760px); object-fit: cover; object-position: 0 78%; }
-    .bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 32px; padding-top: 26px; font-size: 15px; font-weight: 500; }
-    .bar span, .bar a { padding-block: 12px; }
-    .bar a { font-weight: 400; }
-    .bar a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
     h1 { font-size: var(--fs-head); font-weight: 300; line-height: 1.18; letter-spacing: -0.018em; max-width: 13em; text-wrap: balance; }
     h1 .hi { font-weight: 500; }
     h1 .mark { white-space: nowrap; }
@@ -195,7 +191,7 @@
     /* ---- 900 and under (tablets upright, phones): the header stacks, words first, photo underneath ---- */
     @media (max-width: 900px) {
       .top { grid-template-columns: 1fr; }
-      .top .side { gap: 28px; padding: 0 var(--side) 36px; }
+      .top .side { padding: 40px var(--side) 36px; }
       .top .photo { order: 0; height: auto; aspect-ratio: 4 / 3; }
       :root { --fs-head: clamp(30px, 8.2vw, 36px); }   /* stacked header: 32 on a phone, 36 on a tablet */
     }
@@ -221,11 +217,6 @@
   <!-- ==================== HEADER ==================== -->
   <div class="top">
     <div class="side">
-      <header class="bar">
-        <span>Dan Storch</span>
-        <a href="mailto:hi@danstorch.com">hi@danstorch.com</a>
-      </header>
-
       <!-- COPY: headline. The 56°N mark is the link to the studio. -->
       <h1><span class="hi">Hi, I’m Dan.</span> I design and build apps and experiences at <a class="mark" href="https://56northstudio.com"><img src="img/56n-mark.png" width="560" height="200" alt="56North"></a>, in Boulder, Colorado.</h1>
     </div>

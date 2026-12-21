@@ -6,17 +6,17 @@
 
   <!-- COPY: browser tab, search results and link previews -->
   <title>Dan Storch</title>
-  <meta name="description" content="Dan Storch designs and builds iOS apps, MacOS apps and experiences at 56North, his studio in Boulder, Colorado.">
+  <meta name="description" content="Dan Storch designs and builds iOS apps, macOS apps and experiences at 56North, his studio in Boulder, Colorado.">
   <meta property="og:title" content="Dan Storch">
-  <meta property="og:description" content="I design and build apps and experiences at 56North, my studio in Boulder, Colorado.">
+  <meta property="og:description" content="I design and build iOS apps, macOS apps and experiences at 56North, my studio in Boulder, Colorado.">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://danstorch.com/">
-  <meta property="og:image" content="https://danstorch.com/img/og.jpg">
+  <meta property="og:image" content="https://danstorch.com/img/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="Dan Storch outdoors under a cloudy sky, with the words: This is Dan.">
+  <meta property="og:image:alt" content="Dan Storch outdoors under a wide cloudy sky, beside the words: This is Dan. He designs and builds apps and experiences at 56North, his studio in Boulder, Colorado.">
   <meta property="og:site_name" content="Dan Storch">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
@@ -37,7 +37,7 @@
         "name": "Dan Storch",
         "url": "https://danstorch.com/",
         "image": "https://danstorch.com/img/dan-sky-wide.jpg",
-        "description": "Dan Storch designs and builds apps and experiences at 56North, his studio in Boulder, Colorado.",
+        "description": "Dan Storch designs and builds iOS apps, macOS apps and experiences at 56North, his studio in Boulder, Colorado.",
         "email": "mailto:hi@danstorch.com",
         "worksFor": { "@id": "https://56northstudio.com/#studio" },
         "sameAs": [
@@ -163,6 +163,7 @@
     .end .hello { font-size: 30px; font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; }
     .end .ways { display: flex; flex-wrap: wrap; gap: 0 28px; }
     .end .link { font-size: 17px; }
+    .end .legal { grid-column: 1 / -1; justify-self: center; max-width: none; margin-top: clamp(24px, 3vw, 48px); font-size: 13px; font-weight: 300; color: #555555; text-align: center; }
 
     /* ==== BREAKPOINTS: 1279, 900, 700 ==== */
 
@@ -347,7 +348,10 @@
         <a class="link" href="https://yakodasupply.com">Yakoda Supply</a>
       </div>
     </div>
+    <!-- COPY: copyright. The year updates by itself; 2026 shows if scripts are off. -->
+    <p class="legal">© <span id="year">2026</span> Dan Storch</p>
   </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 
 </body>
 </html>

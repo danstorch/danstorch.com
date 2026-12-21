@@ -12,11 +12,11 @@
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://danstorch.com/">
-  <meta property="og:image" content="https://danstorch.com/img/share.jpg">
+  <meta property="og:image" content="https://danstorch.com/img/share-2.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="Dan Storch outdoors under a wide cloudy sky, beside the words: This is Dan. He designs and builds apps and experiences at 56North, his studio in Boulder, Colorado.">
+  <meta property="og:image:alt" content="Dan Storch outdoors under a wide cloudy sky, beside the words: Dan designs and builds apps and experiences at 56North.">
   <meta property="og:site_name" content="Dan Storch">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
@@ -86,6 +86,15 @@
       /* Width of one iPhone. Every device on the page is sized from it, so phones and iPads
          stay true to scale with each other. Here: four phones fit beside the words. */
       --ph: clamp(150px, calc((100vw - 2 * var(--side) - var(--words) - var(--gap) - 11px) / 4.354), 248px);
+
+      /* Type scale. Three sizes, each about a third bigger than the one below (ratio 1.33),
+         and they grow together so the order never flips: headline > app name > body.
+           phone        32 / 24 / 17
+           1440 wide    40 / 30 / 17
+           1920 wide +  46 / 34 / 18 */
+      --fs-head: clamp(32px, calc(17px + 1.6vw), 46px);
+      --fs-name: clamp(24px, calc(18px + 0.833vw), 34px);
+      --fs-body: clamp(17px, calc(14px + 0.21vw), 18px);
     }
 
     /* ---- base ---- */
@@ -98,7 +107,7 @@
     a:hover { text-decoration-thickness: 0.12em; }
     :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 
-    p { font-size: 17px; line-height: 1.5; max-width: 21em; text-wrap: pretty; }
+    p { font-size: var(--fs-body); line-height: 1.5; max-width: 21em; text-wrap: pretty; }
     .link, p a { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.16em; }
     .link { align-self: flex-start; padding-block: 10px; font-size: 15px; font-weight: 600; }
     .links { display: flex; flex-wrap: wrap; gap: 0 24px; }
@@ -111,7 +120,7 @@
     .bar span, .bar a { padding-block: 12px; }
     .bar a { font-weight: 400; }
     .bar a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
-    h1 { font-size: clamp(26px, 2.75vw, 46px); font-weight: 300; line-height: 1.18; letter-spacing: -0.018em; max-width: 13em; text-wrap: balance; }
+    h1 { font-size: var(--fs-head); font-weight: 300; line-height: 1.18; letter-spacing: -0.018em; max-width: 13em; text-wrap: balance; }
     h1 .hi { font-weight: 500; }
     h1 .mark { white-space: nowrap; }
     h1 .mark img { display: inline; width: auto; height: 0.72em; vertical-align: -0.015em; }
@@ -120,7 +129,7 @@
     .band { display: flex; flex-wrap: wrap; gap: 32px var(--gap); padding: var(--band) 0 0 var(--side); overflow: hidden; }
     .words { flex: 0 0 var(--words); display: flex; flex-direction: column; gap: 14px; min-width: 0; padding-bottom: var(--band); }
     .icon { width: 56px; height: 56px; margin-bottom: 6px; }
-    h2 { font-size: 30px; font-weight: 600; line-height: 1.1; letter-spacing: -0.015em; }
+    h2 { font-size: var(--fs-name); font-weight: 600; line-height: 1.1; letter-spacing: -0.015em; }
 
     /* a row of devices */
     /* The devices are placed from the bottom of the band, so they sit the same way however tall the
@@ -160,9 +169,9 @@
     /* Two columns: Say hello takes the left two thirds, Friends starts at the right third. */
     .end { background: #E6E6E6; color: #111111; padding: var(--band) var(--side); display: grid; grid-template-columns: 2fr 1fr; gap: 32px 0; }
     .end .col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-    .end .hello { font-size: 30px; font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; }
+    .end .hello { font-size: var(--fs-name); font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; }
     .end .ways { display: flex; flex-wrap: wrap; gap: 0 28px; }
-    .end .link { font-size: 17px; }
+    .end .link { font-size: var(--fs-body); }
     .end .legal { grid-column: 1 / -1; justify-self: center; max-width: none; margin-top: clamp(24px, 3vw, 48px); font-size: 13px; font-weight: 300; color: #555555; text-align: center; }
 
     /* ==== BREAKPOINTS: 1279, 900, 700 ==== */
@@ -188,7 +197,7 @@
       .top { grid-template-columns: 1fr; }
       .top .side { gap: 28px; padding: 0 var(--side) 36px; }
       .top .photo { order: 0; height: auto; aspect-ratio: 4 / 3; }
-      h1 { font-size: clamp(26px, 4.6vw, 38px); }
+      :root { --fs-head: clamp(30px, 8.2vw, 36px); }   /* stacked header: 32 on a phone, 36 on a tablet */
     }
 
     /* ---- 700 and under (phones): two phones per band, so nothing is cut off at the side.
